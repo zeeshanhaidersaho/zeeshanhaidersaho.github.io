@@ -270,6 +270,285 @@ footer{background:#091929;color:white;text-align:center;padding:27px 15px;font-s
   <section id="knowledge">
   
 
+<section id="rn-wiki">
+  <div class="heading">
+    <h2>RNZEESHANHAIDERSAHO Wiki</h2>
+    <p>Your Personal Nursing & Medical Knowledge Encyclopedia</p>
+    <p><strong>Founder & Author: Zeeshan Haider Saho | RN</strong></p>
+  </div>
+
+  <div class="about">
+    <h3>Explore Nursing Knowledge</h3>
+    <p>Search diseases, medications, clinical procedures and critical care topics.</p>
+
+    <input
+      type="text"
+      id="wikiSearch"
+      placeholder="Search medical topics..."
+      style="width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:8px;"
+    >
+
+    <select id="wikiCategory"
+      style="width:100%;padding:13px;margin-bottom:20px;border:1px solid #ccc;border-radius:8px;">
+      <option value="all">All Categories</option>
+      <option value="cardiology">Cardiology</option>
+      <option value="icu">Critical Care & ICU</option>
+      <option value="emergency">Emergency Nursing</option>
+      <option value="procedures">Nursing Procedures</option>
+      <option value="pharmacology">Pharmacology</option>
+      <option value="fundamentals">Nursing Fundamentals</option>
+    </select>
+
+    <div id="wikiArticles">
+
+      <details class="wiki-item" data-category="cardiology">
+        <summary><strong>Myocardial Infarction (Heart Attack)</strong></summary>
+        <h4>Definition</h4>
+        <p>Myocardial infarction occurs when blood flow to part of the heart muscle is reduced or blocked, causing myocardial injury.</p>
+        <h4>Common Symptoms</h4>
+        <ul>
+          <li>Chest pain or pressure</li>
+          <li>Shortness of breath</li>
+          <li>Sweating and nausea</li>
+          <li>Pain radiating to arm, jaw or back</li>
+        </ul>
+        <h4>Diagnosis</h4>
+        <p>Assessment may include ECG, serial cardiac troponins and clinical examination.</p>
+        <h4>Nursing Responsibilities</h4>
+        <ul>
+          <li>Assess chest pain and vital signs.</li>
+          <li>Obtain and assist with ECG promptly.</li>
+          <li>Monitor cardiac rhythm.</li>
+          <li>Administer prescribed treatment.</li>
+          <li>Report deterioration immediately.</li>
+        </ul>
+      </details>
+
+      <details class="wiki-item" data-category="cardiology">
+        <summary><strong>Heart Failure</strong></summary>
+        <h4>Definition</h4>
+        <p>Heart failure is a clinical syndrome in which the heart cannot pump or fill adequately to meet the body's requirements.</p>
+        <h4>Signs and Symptoms</h4>
+        <ul>
+          <li>Breathlessness</li>
+          <li>Peripheral edema</li>
+          <li>Fatigue</li>
+          <li>Orthopnea</li>
+          <li>Sudden weight gain from fluid retention</li>
+        </ul>
+        <h4>Nursing Care</h4>
+        <ul>
+          <li>Monitor respiratory status and oxygen saturation.</li>
+          <li>Record intake and output.</li>
+          <li>Monitor daily weight.</li>
+          <li>Assess edema and lung sounds.</li>
+          <li>Provide prescribed medications and education.</li>
+        </ul>
+      </details>
+
+      <details class="wiki-item" data-category="icu">
+        <summary><strong>Mechanical Ventilation</strong></summary>
+        <h4>Definition</h4>
+        <p>Mechanical ventilation supports breathing by assisting or replacing spontaneous ventilation.</p>
+        <h4>Important Parameters</h4>
+        <ul>
+          <li>FiO2: Inspired oxygen concentration.</li>
+          <li>PEEP: Positive end-expiratory pressure.</li>
+          <li>Tidal Volume: Volume delivered per breath.</li>
+          <li>Respiratory Rate: Breaths per minute.</li>
+          <li>Pressure Support: Assistance during spontaneous inspiration.</li>
+        </ul>
+        <h4>Common Modes</h4>
+        <p>AC, SIMV, PSV, CPAP and other modes selected according to the patient's condition.</p>
+        <h4>Nursing Responsibilities</h4>
+        <ul>
+          <li>Assess the patient and airway.</li>
+          <li>Monitor oxygenation and respiratory status.</li>
+          <li>Check ventilator alarms and connections.</li>
+          <li>Provide oral care and appropriate suctioning.</li>
+          <li>Follow infection prevention protocols.</li>
+        </ul>
+      </details>
+
+      <details class="wiki-item" data-category="icu">
+        <summary><strong>Arterial Blood Gas (ABG)</strong></summary>
+        <h4>Common Adult Reference Values</h4>
+        <ul>
+          <li>pH: 7.35–7.45</li>
+          <li>PaCO2: 35–45 mmHg</li>
+          <li>HCO3: 22–26 mEq/L</li>
+          <li>PaO2: approximately 80–100 mmHg at sea level</li>
+        </ul>
+        <h4>Four Main Disorders</h4>
+        <ul>
+          <li>Respiratory Acidosis</li>
+          <li>Respiratory Alkalosis</li>
+          <li>Metabolic Acidosis</li>
+          <li>Metabolic Alkalosis</li>
+        </ul>
+        <h4>Interpretation</h4>
+        <p>Assess pH, PaCO2 and HCO3, then evaluate compensation and oxygenation in clinical context.</p>
+      </details>
+
+      <details class="wiki-item" data-category="emergency">
+        <summary><strong>ABCDE Patient Assessment</strong></summary>
+        <ul>
+          <li><strong>A – Airway:</strong> Assess airway patency.</li>
+          <li><strong>B – Breathing:</strong> Assess respiratory rate and oxygenation.</li>
+          <li><strong>C – Circulation:</strong> Assess pulse, bleeding and perfusion.</li>
+          <li><strong>D – Disability:</strong> Assess consciousness and neurological status.</li>
+          <li><strong>E – Exposure:</strong> Examine the patient while preventing hypothermia.</li>
+        </ul>
+        <p>Address life-threatening problems as they are identified and reassess frequently.</p>
+      </details>
+
+      <details class="wiki-item" data-category="emergency">
+        <summary><strong>Shock</strong></summary>
+        <h4>Definition</h4>
+        <p>Shock is a life-threatening state of inadequate tissue perfusion and oxygen delivery.</p>
+        <h4>Major Types</h4>
+        <ul>
+          <li>Hypovolemic Shock</li>
+          <li>Cardiogenic Shock</li>
+          <li>Distributive Shock</li>
+          <li>Obstructive Shock</li>
+        </ul>
+        <h4>Clinical Features</h4>
+        <p>May include altered mental status, hypotension, abnormal pulse, cool or warm skin depending on cause, and reduced urine output.</p>
+        <h4>Nursing Responsibilities</h4>
+        <p>Recognize deterioration, activate emergency support, monitor perfusion and vital signs, and assist with prescribed treatment.</p>
+      </details>
+
+      <details class="wiki-item" data-category="procedures">
+        <summary><strong>IV Cannulation</strong></summary>
+        <h4>Purpose</h4>
+        <p>Peripheral IV cannulation provides venous access for prescribed medications and fluids.</p>
+        <h4>Important Steps</h4>
+        <ul>
+          <li>Verify patient identity and indication.</li>
+          <li>Perform hand hygiene and use aseptic technique.</li>
+          <li>Select an appropriate vein and device.</li>
+          <li>Secure and label the cannula.</li>
+          <li>Assess for swelling, pain, leakage and phlebitis.</li>
+          <li>Document the procedure.</li>
+        </ul>
+      </details>
+
+      <details class="wiki-item" data-category="procedures">
+        <summary><strong>Urinary Catheter Care</strong></summary>
+        <ul>
+          <li>Use only when clinically indicated.</li>
+          <li>Maintain aseptic technique during insertion.</li>
+          <li>Keep the drainage system closed.</li>
+          <li>Keep the bag below bladder level.</li>
+          <li>Monitor urine output and appearance.</li>
+          <li>Review the need for catheterization regularly.</li>
+        </ul>
+      </details>
+
+      <details class="wiki-item" data-category="pharmacology">
+        <summary><strong>Medication Safety</strong></summary>
+        <h4>Medication Administration Checks</h4>
+        <ul>
+          <li>Right patient</li>
+          <li>Right medication</li>
+          <li>Right dose</li>
+          <li>Right route</li>
+          <li>Right time</li>
+          <li>Right documentation</li>
+          <li>Right indication and evaluation</li>
+        </ul>
+        <p>Check allergies, expiry dates, contraindications and relevant observations. Follow hospital policy for high-alert medications.</p>
+      </details>
+
+      <details class="wiki-item" data-category="fundamentals">
+        <summary><strong>Nursing Process (ADPIE)</strong></summary>
+        <ul>
+          <li><strong>Assessment:</strong> Collect patient information.</li>
+          <li><strong>Diagnosis:</strong> Identify nursing problems.</li>
+          <li><strong>Planning:</strong> Establish measurable goals.</li>
+          <li><strong>Implementation:</strong> Perform nursing interventions.</li>
+          <li><strong>Evaluation:</strong> Assess patient outcomes.</li>
+        </ul>
+      </details>
+
+      <details class="wiki-item" data-category="fundamentals">
+        <summary><strong>Infection Prevention</strong></summary>
+        <ul>
+          <li>Perform hand hygiene at appropriate moments.</li>
+          <li>Use PPE according to exposure risk.</li>
+          <li>Follow standard precautions.</li>
+          <li>Use aseptic technique for relevant procedures.</li>
+          <li>Dispose of sharps safely.</li>
+          <li>Follow cleaning and disinfection policies.</li>
+        </ul>
+      </details>
+
+    </div>
+
+    <p id="wikiNoResults" style="display:none;text-align:center;">
+      No matching articles found.
+    </p>
+
+    <hr>
+    <h3>About This Wiki</h3>
+    <p>RNZEESHANHAIDERSAHO Wiki is an independent nursing education project created to support clinical learning, knowledge sharing and professional development.</p>
+    <p><strong>Created by: Zeeshan Haider Saho, RN</strong></p>
+  </div>
+</section>
+
+<style>
+#rn-wiki .wiki-item {
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  padding: 15px;
+  margin: 12px 0;
+}
+#rn-wiki .wiki-item summary {
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+}
+#rn-wiki .wiki-item h4 {
+  margin-top: 18px;
+}
+#rn-wiki .wiki-item p,
+#rn-wiki .wiki-item li {
+  line-height: 1.7;
+}
+</style>
+
+<script>
+(function () {
+  const search = document.getElementById("wikiSearch");
+  const category = document.getElementById("wikiCategory");
+  const articles = document.querySelectorAll("#wikiArticles .wiki-item");
+  const noResults = document.getElementById("wikiNoResults");
+
+  function filterWiki() {
+    const query = search.value.toLowerCase().trim();
+    const selected = category.value;
+    let count = 0;
+
+    articles.forEach(function (article) {
+      const matchesText = article.textContent.toLowerCase().includes(query);
+      const matchesCategory =
+        selected === "all" || article.dataset.category === selected;
+
+      const visible = matchesText && matchesCategory;
+      article.style.display = visible ? "" : "none";
+
+      if (visible) count++;
+    });
+
+    noResults.style.display = count ? "none" : "block";
+  }
+
+  search.addEventListener("input", filterWiki);
+  category.addEventListener("change", filterWiki);
+})();
+</script>
+
 <section id="knowledge">
   <div class="heading">
     <h2>Nursing Knowledge Centre</h2>
