@@ -4,34 +4,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zeeshan Haider Saho | Registered Nurse</title>
-<meta name="description" content="Professional portfolio of Zeeshan Haider Saho, Registered Nurse in Lahore.">
+<title>RN Zeeshan | Nursing Education & Clinical Learning</title>
+<meta name="description" content="Nursing education, clinical notes, critical care learning and professional portfolio of Zeeshan Haider Saho.">
 <style>
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f8fb;color:#243447;line-height:1.7}
-header{background:#10243a;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fb;color:#243447;line-height:1.7}
+header{background:#10243a;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .logo{font-size:21px;font-weight:bold}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:#50d6ce}
-.hero{background:linear-gradient(135deg,#10243a,#176b87);color:white;text-align:center;padding:85px 20px}
-.hero h1{font-size:clamp(32px,6vw,52px);margin:12px 0}
-.tag{color:#66e0d5;font-weight:bold;letter-spacing:2px}
-.hero p{font-size:18px;max-width:650px;margin:15px auto}
-.btn{display:inline-block;background:#16a6a1;color:white;padding:12px 23px;border-radius:7px;text-decoration:none;margin:10px 5px}
-section{padding:60px 8%;max-width:1150px;margin:auto}
+nav{display:flex;gap:13px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:#5be0d4}
+.hero{background:linear-gradient(135deg,#10243a,#176b87);color:white;text-align:center;padding:80px 18px}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:10px 0}
+.hero p{max-width:700px;margin:15px auto;font-size:17px}
+.tag{color:#65e0d5;letter-spacing:2px;font-weight:bold}
+.btn{display:inline-block;background:#16a6a1;color:white;text-decoration:none;padding:11px 22px;border-radius:7px;margin:8px}
+section{max-width:1150px;margin:auto;padding:55px 7%}
 .heading{text-align:center;margin-bottom:30px}
-.heading h2{color:#10243a;font-size:30px;margin-bottom:5px}
-.about,.card{background:white;padding:25px;border-radius:13px;box-shadow:0 5px 20px #10243a10}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{border-top:4px solid #16a6a1}
+.heading h2{color:#10243a;font-size:29px;margin-bottom:5px}
+.heading p{color:#64748b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:12px;border-top:4px solid #16a6a1;box-shadow:0 4px 15px #10243a12}
 .card h3{color:#176b87;margin-top:0}
-.skills span{display:inline-block;background:#e1f3f3;color:#126b70;padding:9px 15px;border-radius:20px;margin:6px}
-.dark{background:#10243a;max-width:none;color:white}
+.about{background:white;padding:27px;border-radius:12px;box-shadow:0 4px 15px #10243a12}
+.card ul{padding-left:20px}
+.dark{background:#10243a;color:white;max-width:none}
 .dark .heading h2{color:white}
-a.email{color:#087e91;font-weight:bold}
-footer{background:#0a1929;color:white;text-align:center;padding:25px 15px;font-size:14px}
-@media(max-width:600px){header{justify-content:center;gap:12px}nav{justify-content:center;gap:11px}section{padding:45px 6%}}
+.dark .heading p{color:#cbd5e1}
+.dark .card{color:#243447}
+.lesson{background:white;padding:22px;margin:17px 0;border-radius:10px;border-left:4px solid #16a6a1}
+.lesson h3{color:#176b87;margin-top:0}
+table{width:100%;border-collapse:collapse;background:white;margin:15px 0}
+td,th{padding:12px;border:1px solid #dbe4ed;text-align:left}
+th{background:#e3f2f5;color:#10243a}
+.skills span{display:inline-block;background:#e1f3f3;color:#126b70;padding:8px 13px;border-radius:20px;margin:5px}
+.quiz{background:#e9f5f7;padding:20px;border-radius:12px;margin-top:20px}
+.quiz button{display:block;margin:9px 0;padding:11px;width:100%;text-align:left;border:1px solid #b7cbd5;background:white;border-radius:7px;cursor:pointer}
+.quiz button:hover{background:#d6eff0}
+#result{font-weight:bold;margin-top:12px}
+.email{color:#087e91;font-weight:bold}
+footer{background:#091929;color:white;text-align:center;padding:27px 15px;font-size:14px}
+@media(max-width:600px){header{justify-content:center;gap:12px}nav{justify-content:center;gap:10px}section{padding:40px 5%}td,th{padding:8px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -41,123 +54,221 @@ footer{background:#0a1929;color:white;text-align:center;padding:25px 15px;font-s
 <nav>
 <a href="#home">Home</a>
 <a href="#about">About</a>
-<a href="#education">Education</a>
 <a href="#experience">Experience</a>
-<a href="#skills">Skills</a>
-<a href="#learning">Learning</a>
+<a href="#education">Education</a>
+<a href="#courses">Courses</a>
+<a href="#quiz">Quiz</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
 
 <div class="hero" id="home">
-<div class="tag">REGISTERED NURSE | RN</div>
+<div class="tag">REGISTERED NURSE | NURSING EDUCATION</div>
 <h1>Zeeshan Haider Saho</h1>
-<p>Dedicated to compassionate patient care, clinical excellence and continuous professional growth.</p>
-<a class="btn" href="#about">Explore My Portfolio</a>
-<a class="btn" href="#contact">Contact Me</a>
+<p>A professional nursing portfolio and educational platform dedicated to clinical knowledge, patient safety and lifelong learning.</p>
+<a class="btn" href="#courses">Explore Nursing Courses</a>
+<a class="btn" href="#about">My Profile</a>
 </div>
 
 <section id="about">
-<div class="heading">
-<h2>About Me</h2>
-<p>My Professional Introduction</p>
-</div>
+<div class="heading"><h2>About Me</h2><p>Professional Nursing Profile</p></div>
 <div class="about">
 <h3>Welcome to My Professional Portfolio</h3>
-<p>I am Zeeshan Haider Saho, a Registered Nurse committed to providing safe, compassionate and patient-centered nursing care.</p>
-<p>I work at <strong>Ghurki Trust Teaching Hospital, Jallo Mor, Lahore</strong>, where I continue to develop my clinical knowledge and professional nursing skills.</p>
-<p>My professional interests include critical care, cardiac nursing, emergency care, patient safety and evidence-informed nursing practice.</p>
-</div>
-</section>
-
-<section id="education">
-<div class="heading">
-<h2>Education</h2>
-<p>Academic Background</p>
-</div>
-<div class="grid">
-<div class="card">
-<h3>BS Nursing</h3>
-<p>Professional nursing education and clinical learning.</p>
-</div>
-<div class="card">
-<h3>Clinical Training</h3>
-<p>Practical experience in hospital settings and patient care.</p>
-</div>
+<p>I am Zeeshan Haider Saho, a Registered Nurse committed to compassionate, safe and patient-centered nursing care.</p>
+<p>I work at <strong>Ghurki Trust Teaching Hospital, Jallo Mor, Lahore</strong>. My clinical interests include cardiac nursing, critical care, emergency nursing and medical-surgical patient care.</p>
+<p>My professional goal is to improve nursing knowledge, develop clinical skills and contribute to quality healthcare through continuous learning.</p>
 </div>
 </section>
 
 <section id="experience">
-<div class="heading">
-<h2>Professional Experience</h2>
-<p>Hospital and Clinical Experience</p>
-</div>
+<div class="heading"><h2>Professional Experience</h2><p>Clinical Areas and Hospital Practice</p></div>
 <div class="grid">
-<div class="card">
-<h3>Ghurki Trust Teaching Hospital</h3>
-<p><strong>Location:</strong> Jallo Mor, Lahore</p>
-<p>Professional nursing work and clinical patient care.</p>
-</div>
-<div class="card">
-<h3>Cardiac ICU</h3>
-<p>Clinical exposure to cardiac monitoring and critical care nursing.</p>
-</div>
-<div class="card">
-<h3>Male Medical Ward</h3>
-<p>Medical patient assessment, nursing care and clinical responsibilities.</p>
-</div>
-<div class="card">
-<h3>Emergency Room (ER)</h3>
-<p>Exposure to emergency assessment and urgent patient care.</p>
-</div>
-<div class="card">
-<h3>GOT</h3>
-<p>Clinical experience in the GOT department.</p>
-</div>
+<div class="card"><h3>Ghurki Trust Teaching Hospital</h3><p><strong>Location:</strong> Jallo Mor, Lahore</p><p>Professional nursing work and clinical patient care.</p></div>
+<div class="card"><h3>Cardiac ICU</h3><p>Exposure to cardiac patient monitoring, critical care and nursing observation.</p></div>
+<div class="card"><h3>Male Medical Ward</h3><p>Medical patient assessment, nursing care and clinical responsibilities.</p></div>
+<div class="card"><h3>Emergency Room</h3><p>Exposure to emergency assessment and urgent patient care.</p></div>
+<div class="card"><h3>GOT</h3><p>Clinical experience in the GOT department.</p></div>
 </div>
 </section>
 
-<section id="skills">
-<div class="heading">
-<h2>Clinical Skills & Interests</h2>
-<p>Areas of Professional Development</p>
-</div>
-<div class="about skills" style="text-align:center">
-<span>Patient Assessment</span>
-<span>Vital Signs Monitoring</span>
-<span>Patient Safety</span>
-<span>Infection Prevention</span>
-<span>Critical Care</span>
-<span>Cardiac Monitoring</span>
-<span>Emergency Nursing</span>
-<span>Nursing Documentation</span>
-<span>Patient Education</span>
-<span>Clinical Communication</span>
+<section id="education">
+<div class="heading"><h2>Education & Professional Development</h2><p>Academic and Clinical Learning</p></div>
+<div class="grid">
+<div class="card"><h3>BS Nursing</h3><p>Professional nursing education and academic development.</p></div>
+<div class="card"><h3>Clinical Training</h3><p>Practical learning in hospital departments and patient care settings.</p></div>
+<div class="card"><h3>Continuous Learning</h3><p>Commitment to evidence-informed practice and professional development.</p></div>
 </div>
 </section>
 
 <div class="dark">
-<section id="learning">
-<div class="heading">
-<h2>Nursing Learning Hub</h2>
-<p>Knowledge, Education and Continuous Learning</p>
+<section id="courses">
+<div class="heading"><h2>Nursing Knowledge Centre</h2><p>Educational modules for nursing students and healthcare professionals</p></div>
+
+<div class="lesson">
+<h3>1. Medical-Surgical Nursing</h3>
+<p><strong>Diabetes Mellitus:</strong> A metabolic disorder characterized by persistent hyperglycemia due to impaired insulin secretion, insulin action or both.</p>
+<ul>
+<li>Monitor blood glucose according to the care plan.</li>
+<li>Assess for symptoms of hypoglycemia and hyperglycemia.</li>
+<li>Provide education about medication, nutrition and lifestyle.</li>
+<li>Monitor for complications and document findings.</li>
+</ul>
+<p><strong>Hypertension:</strong> Persistent elevation of arterial blood pressure. Nursing care includes accurate BP monitoring, medication education and assessment for complications.</p>
+<p><strong>Myocardial Infarction:</strong> Injury to heart muscle caused by inadequate blood supply. Prompt assessment, ECG, cardiac biomarkers and emergency treatment are important.</p>
+<p><strong>Stroke:</strong> A neurological emergency caused by interrupted blood flow or bleeding in the brain. Assess neurological status and activate the appropriate emergency pathway.</p>
 </div>
-<div class="grid">
-<div class="card"><h3>BS Nursing Notes</h3><p>Study resources and nursing subject notes.</p></div>
-<div class="card"><h3>Medical-Surgical Nursing</h3><p>Medical conditions and nursing interventions.</p></div>
-<div class="card"><h3>Critical Care Nursing</h3><p>ICU concepts, ventilator basics and cardiac care.</p></div>
-<div class="card"><h3>Nursing Viva</h3><p>Important questions and clinical examination preparation.</p></div>
-<div class="card"><h3>Nursing Care Plans</h3><p>Nursing diagnoses, goals and interventions.</p></div>
-<div class="card"><h3>Clinical Procedures</h3><p>Educational guides to common nursing procedures.</p></div>
+
+<div class="lesson">
+<h3>2. Critical Care & Cardiac ICU</h3>
+<p><strong>Critical Care Nursing:</strong> Specialized nursing care for patients with life-threatening or unstable conditions requiring close observation and advanced support.</p>
+<ul>
+<li>Continuous assessment of vital signs.</li>
+<li>Cardiac rhythm and oxygen saturation monitoring.</li>
+<li>Fluid balance and urine output monitoring.</li>
+<li>Neurological assessment and documentation.</li>
+<li>Infection prevention and patient safety.</li>
+</ul>
+<p><strong>Common ICU monitoring parameters:</strong> Heart rate, blood pressure, respiratory rate, SpO2, temperature, ECG and level of consciousness.</p>
 </div>
+
+<div class="lesson">
+<h3>3. Mechanical Ventilation</h3>
+<p>Mechanical ventilation supports or replaces spontaneous breathing when a patient cannot maintain adequate ventilation or oxygenation.</p>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>FiO2</td><td>Fraction of inspired oxygen.</td></tr>
+<tr><td>PEEP</td><td>Positive end-expiratory pressure.</td></tr>
+<tr><td>AC</td><td>Assist-control ventilation.</td></tr>
+<tr><td>SIMV</td><td>Synchronized intermittent mandatory ventilation.</td></tr>
+<tr><td>PSV</td><td>Pressure support ventilation.</td></tr>
+<tr><td>CPAP</td><td>Continuous positive airway pressure.</td></tr>
+</table>
+<p><strong>Nursing responsibilities:</strong></p>
+<ul>
+<li>Monitor respiratory status and oxygen saturation.</li>
+<li>Check ventilator alarms and circuit connections.</li>
+<li>Assess endotracheal tube position and securement.</li>
+<li>Provide oral care and appropriate suctioning when indicated.</li>
+<li>Monitor for ventilator-associated complications.</li>
+</ul>
+<p>Ventilator settings and changes must follow the authorized clinical plan and respiratory/medical team instructions.</p>
+</div>
+
+<div class="lesson">
+<h3>4. ECG Interpretation</h3>
+<p>An electrocardiogram records the electrical activity of the heart.</p>
+<table>
+<tr><th>ECG Component</th><th>Basic Significance</th></tr>
+<tr><td>P wave</td><td>Atrial depolarization.</td></tr>
+<tr><td>PR interval</td><td>Conduction from atria toward ventricles.</td></tr>
+<tr><td>QRS complex</td><td>Ventricular depolarization.</td></tr>
+<tr><td>ST segment</td><td>Part of the ventricular recovery phase.</td></tr>
+<tr><td>T wave</td><td>Ventricular repolarization.</td></tr>
+</table>
+<p><strong>Basic ECG assessment:</strong> Check rate, rhythm, P waves, PR interval, QRS duration and ST-T changes. Correlate findings with symptoms and escalate concerning changes promptly.</p>
+</div>
+
+<div class="lesson">
+<h3>5. Arterial Blood Gas (ABG) Interpretation</h3>
+<p>ABG analysis helps evaluate oxygenation, ventilation and acid-base balance.</p>
+<table>
+<tr><th>Parameter</th><th>Typical Adult Reference Range</th></tr>
+<tr><td>pH</td><td>7.35–7.45</td></tr>
+<tr><td>PaCO2</td><td>35–45 mmHg</td></tr>
+<tr><td>HCO3</td><td>22–26 mEq/L</td></tr>
+<tr><td>PaO2</td><td>80–100 mmHg</td></tr>
+</table>
+<p><strong>Four main acid-base disorders:</strong></p>
+<ul>
+<li>Respiratory acidosis.</li>
+<li>Respiratory alkalosis.</li>
+<li>Metabolic acidosis.</li>
+<li>Metabolic alkalosis.</li>
+</ul>
+<p>Interpret ABGs using the patient's clinical condition, oxygen therapy and laboratory reference ranges.</p>
+</div>
+
+<div class="lesson">
+<h3>6. Emergency Nursing & Basic Life Support</h3>
+<p>Emergency nursing focuses on rapid assessment, prioritization and timely intervention.</p>
+<ul>
+<li>Use the ABCDE approach: Airway, Breathing, Circulation, Disability and Exposure.</li>
+<li>Recognize cardiac arrest and activate the emergency response system.</li>
+<li>Start CPR according to current BLS guidelines and training.</li>
+<li>Use an AED as soon as available and follow its prompts.</li>
+<li>Document interventions and patient response.</li>
+</ul>
+<p>Always follow current resuscitation guidelines and institutional protocols.</p>
+</div>
+
+<div class="lesson">
+<h3>7. Common Nursing Procedures</h3>
+<ul>
+<li><strong>IV Cannulation:</strong> Preparation, hand hygiene, aseptic technique, site assessment and documentation.</li>
+<li><strong>Urinary Catheterization:</strong> Indication assessment, sterile technique, closed drainage system and infection prevention.</li>
+<li><strong>Wound Dressing:</strong> Wound assessment, appropriate dressing selection, aseptic technique and documentation.</li>
+<li><strong>Medication Administration:</strong> Verify the correct patient, medication, dose, route, time, documentation and relevant safety checks.</li>
+<li><strong>Vital Signs:</strong> Accurate measurement and timely reporting of abnormal findings.</li>
+</ul>
+</div>
+
+<div class="lesson">
+<h3>8. Nursing Care Plans</h3>
+<p>A nursing care plan organizes individualized nursing care.</p>
+<p><strong>Main components:</strong></p>
+<ol>
+<li>Patient assessment.</li>
+<li>Nursing diagnosis.</li>
+<li>Expected outcomes and goals.</li>
+<li>Nursing interventions with rationales.</li>
+<li>Evaluation of patient outcomes.</li>
+</ol>
+<p><strong>Example:</strong> Nursing diagnosis: Acute pain related to tissue injury, as evidenced by patient-reported pain and observed discomfort.</p>
+<p>Goal: The patient will report improved comfort following appropriate nursing interventions.</p>
+</div>
+
+<div class="lesson">
+<h3>9. Pharmacology & Drug Knowledge</h3>
+<p>Important medication groups include:</p>
+<ul>
+<li>Antibiotics – used to treat susceptible bacterial infections.</li>
+<li>Antihypertensives – used to manage elevated blood pressure.</li>
+<li>Anticoagulants – help prevent or treat blood clots.</li>
+<li>Analgesics – used for pain management.</li>
+<li>Insulin – used to manage blood glucose in appropriate patients.</li>
+</ul>
+<p>Nurses must verify prescriptions, allergies, medication rights, contraindications and monitoring requirements. Never administer medication based only on an educational website.</p>
+</div>
+
+<div class="lesson">
+<h3>10. Patient Safety & Infection Prevention</h3>
+<ul>
+<li>Perform hand hygiene at appropriate moments.</li>
+<li>Use appropriate personal protective equipment.</li>
+<li>Apply standard and transmission-based precautions as indicated.</li>
+<li>Follow safe injection and sharps disposal practices.</li>
+<li>Prevent patient falls and pressure injuries.</li>
+<li>Maintain accurate nursing documentation.</li>
+</ul>
+</div>
+
 </section>
 </div>
 
-<section id="contact">
-<div class="heading">
-<h2>Contact Me</h2>
-<p>Professional Communication</p>
+<section id="quiz">
+<div class="heading"><h2>Nursing Knowledge Quiz</h2><p>Test your basic nursing knowledge</p></div>
+<div class="quiz">
+<h3>Question 1: What does PEEP stand for?</h3>
+<button onclick="answer(0)">A. Positive End-Expiratory Pressure</button>
+<button onclick="answer(1)">B. Pulmonary End Emergency Pressure</button>
+<button onclick="answer(2)">C. Positive External Expiratory Pulse</button>
+<div id="result"></div>
+<button class="btn" onclick="nextQuestion()">Next Question</button>
 </div>
+</section>
+
+<section id="contact">
+<div class="heading"><h2>Contact Me</h2><p>Professional Communication</p></div>
 <div class="about" style="text-align:center">
 <h3>Zeeshan Haider Saho</h3>
 <p>Registered Nurse (RN)</p>
@@ -169,9 +280,26 @@ footer{background:#0a1929;color:white;text-align:center;padding:25px 15px;font-s
 
 <footer>
 <p>© 2026 Zeeshan Haider Saho | Registered Nurse</p>
-<p>Professional Nursing Portfolio</p>
-<p>Educational content is for learning purposes and does not replace clinical supervision or hospital protocols.</p>
+<p>Nursing Education & Clinical Learning Platform</p>
+<p>Educational content only. It does not replace clinical supervision, approved training, current guidelines or hospital protocols.</p>
 </footer>
+
+<script>
+function answer(choice){
+let result=document.getElementById("result");
+if(choice===0){
+result.textContent="Correct! PEEP means Positive End-Expiratory Pressure.";
+result.style.color="green";
+}else{
+result.textContent="Incorrect. Review the mechanical ventilation lesson and try again.";
+result.style.color="red";
+}
+}
+function nextQuestion(){
+document.getElementById("result").textContent="Question 2: What is the normal adult resting heart rate? Answer: 60–100 beats per minute.";
+document.getElementById("result").style.color="#176b87";
+}
+</script>
 
 </body>
 </html>
