@@ -45,7 +45,153 @@ th{background:#e3f2f5;color:#10243a}
 .email{color:#087e91;font-weight:bold}
 footer{background:#091929;color:white;text-align:center;padding:27px 15px;font-size:14px}
 @media(max-width:600px){header{justify-content:center;gap:12px}nav{justify-content:center;gap:10px}section{padding:40px 5%}td,th{padding:8px;font-size:13px}}
+  
+.hero {
+  min-height: 560px;
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background: linear-gradient(120deg, #071b3a, #123e68, #087e8b);
+  color: #ffffff;
+  border-radius: 0 0 35px 35px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero .tag {
+  display: inline-block;
+  color: #8ee9e1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 0 0 18px;
+  color: #ffffff;
+}
+
+.hero h1 span {
+  color: #75e3dc;
+}
+
+.hero h2 {
+  font-size: 23px;
+  color: #d9f5f5;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #d5e5f2;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hero .btn {
+  display: inline-block;
+  padding: 14px 23px;
+  background: #12b8aa;
+  color: #06253d;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hero .btn.secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #9ddbdc;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 38px;
+}
+
+.hero-highlights div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero-highlights strong {
+  font-size: 22px;
+  color: #75e3dc;
+}
+
+.hero-highlights small {
+  color: #d5e5f2;
+}
+
+.hero-visual {
+  min-width: 260px;
+  width: 340px;
+  padding: 42px 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.hero-icon {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
+
+.hero-visual h3 {
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.hero-visual p {
+  font-size: 14px;
+}
+
+.hero-visual-line {
+  height: 2px;
+  background: #75e3dc;
+  margin: 24px auto;
+  width: 65%;
+}
+
+@media (max-width: 750px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 6%;
+  }
+
+  .hero-buttons,
+  .hero-highlights {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+  }
+}
+
 </style>
+  
   
 /* PREMIUM RN WEBSITE REDESIGN */
 
