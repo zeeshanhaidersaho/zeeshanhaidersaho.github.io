@@ -1209,5 +1209,101 @@ document.getElementById("result").style.color="#176b87";
 }
 </script>
 
+<!-- RN Z E E S H A N NURSING LOGIN SYSTEM -->
+
+<section id="rn-auth" style="max-width:650px;margin:40px auto;padding:25px;background:#f3f7fc;border-radius:16px;color:#123;">
+  <h2 style="text-align:center;">Student Portal</h2>
+  <p style="text-align:center;">Login or create your nursing student account.</p>
+
+  <input id="rn-name" placeholder="Full Name (Registration only)" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+  <input id="rn-email" type="email" placeholder="Email Address" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+  <input id="rn-password" type="password" placeholder="Password (minimum 6 characters)" style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+  <button onclick="rnRegister()" style="padding:12px 18px;background:#087e8b;color:white;border:0;border-radius:8px;margin:5px;">Register</button>
+  <button onclick="rnLogin()" style="padding:12px 18px;background:#103c60;color:white;border:0;border-radius:8px;margin:5px;">Login</button>
+
+  <p id="rn-message" style="margin-top:15px;"></p>
+
+  <div id="rn-dashboard" style="display:none;background:white;padding:18px;border-radius:12px;margin-top:15px;">
+    <h3>Welcome to Your Student Dashboard</h3>
+    <p id="rn-user-email"></p>
+    <p>Your student account is active.</p>
+    <button onclick="rnLogout()" style="padding:10px;background:#b52b35;color:white;border:0;border-radius:8px;">Logout</button>
+  </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const rnFirebaseConfig = {
+  apiKey: "AIzaSyAIII7LRb5-YFOlVeuZ97QKowLHD9dqA6s",
+  authDomain: "rnzeeshannursing.firebaseapp.com",
+  projectId: "rnzeeshannursing",
+  storageBucket: "rnzeeshannursing.firebasestorage.app",
+  messagingSenderId: "1005360292619",
+  appId: "1:1005360292619:web:62780d62bf3592c8d0b80e"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(rnFirebaseConfig);
+}
+
+const rnAuth = firebase.auth();
+
+function rnMessage(message) {
+  document.getElementById("rn-message").textContent = message;
+}
+
+async function rnRegister() {
+  const name = document.getElementById("rn-name").value.trim();
+  const email = document.getElementById("rn-email").value.trim();
+  const password = document.getElementById("rn-password").value;
+
+  if (!name || !email || password.length < 6) {
+    rnMessage("Enter your name, email and a password of at least 6 characters.");
+    return;
+  }
+
+  try {
+    const result = await rnAuth.createUserWithEmailAndPassword(email, password);
+    await result.user.updateProfile({ displayName: name });
+    rnMessage("Registration successful!");
+  } catch (error) {
+    rnMessage(error.message);
+  }
+}
+
+async function rnLogin() {
+  const email = document.getElementById("rn-email").value.trim();
+  const password = document.getElementById("rn-password").value;
+
+  try {
+    await rnAuth.signInWithEmailAndPassword(email, password);
+    rnMessage("Login successful!");
+  } catch (error) {
+    rnMessage(error.message);
+  }
+}
+
+async function rnLogout() {
+  await rnAuth.signOut();
+}
+
+rnAuth.onAuthStateChanged(user => {
+  const dashboard = document.getElementById("rn-dashboard");
+
+  if (user) {
+    dashboard.style.display = "block";
+    document.getElementById("rn-user-email").textContent =
+      "Logged in as: " + user.email;
+    rnMessage("You are logged in.");
+  } else {
+    dashboard.style.display = "none";
+    rnMessage("Please login or register.");
+  }
+});
+</script>
+
 </body>
 </html>
