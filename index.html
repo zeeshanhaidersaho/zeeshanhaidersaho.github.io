@@ -1305,5 +1305,194 @@ rnAuth.onAuthStateChanged(user => {
 });
 </script>
 
+<!-- FIRESTORE DATABASE CONNECTION -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const rnDB = firebase.firestore();
+
+const RN_ADMIN_UID = "FcHxoJMe7weNQqRucGG10343x1e2";
+
+rnAuth.onAuthStateChanged(async function(user) {
+  if (!user) return;
+
+  try {
+    const userRef = rnDB.collection("users").doc(user.uid);
+    const userDoc = await userRef.get();
+
+    if (!userDoc.exists) {
+      const role = user.uid === RN_ADMIN_UID ? "admin" : "student";
+
+      await userRef.set({
+        name: user.displayName || "Student",
+        email: user.email,
+        role: role,
+        totalAttempted: 0,
+        correctAnswers: 0,
+        incorrectAnswers: 0,
+        accuracy: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    const profile = await userRef.get();
+    const data = profile.data();
+
+    const dashboard = document.getElementById("rn-dashboard");
+
+    if (dashboard) {
+      let info = document.getElementById("rn-profile-info");
+
+      if (!info) {
+        info = document.createElement("div");
+        info.id = "rn-profile-info";
+        dashboard.appendChild(info);
+      }
+
+      info.innerHTML = `
+        <hr>
+        <h3>My Profile</h3>
+        <p>Name: ${data.name || "Student"}</p>
+        <p>Account: ${data.role || "student"}</p>
+        <p>MCQs Attempted: ${data.totalAttempted || 0}</p>
+        <p>Correct: ${data.correctAnswers || 0}</p>
+        <p>Incorrect: ${data.incorrectAnswers || 0}</p>
+        <p>Accuracy: ${data.accuracy || 0}%</p>
+      `;
+    }
+
+  } catch (error) {
+    console.error("Profile error:", error);
+    rnMessage("Database error: " + error.message);
+  }
+});
+</script>
+
+<!-- FIRESTORE DATABASE CONNECTION -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const rnDB = firebase.firestore();
+
+const RN_ADMIN_UID = "FcHxoJMe7weNQqRucGG10343x1e2";
+
+rnAuth.onAuthStateChanged(async function(user) {
+  if (!user) return;
+
+  try {
+    const userRef = rnDB.collection("users").doc(user.uid);
+    const userDoc = await userRef.get();
+
+    if (!userDoc.exists) {
+      const role = user.uid === RN_ADMIN_UID ? "admin" : "student";
+
+      await userRef.set({
+        name: user.displayName || "Student",
+        email: user.email,
+        role: role,
+        totalAttempted: 0,
+        correctAnswers: 0,
+        incorrectAnswers: 0,
+        accuracy: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    const profile = await userRef.get();
+    const data = profile.data();
+
+    const dashboard = document.getElementById("rn-dashboard");
+
+    if (dashboard) {
+      let info = document.getElementById("rn-profile-info");
+
+      if (!info) {
+        info = document.createElement("div");
+        info.id = "rn-profile-info";
+        dashboard.appendChild(info);
+      }
+
+      info.innerHTML = `
+        <hr>
+        <h3>My Profile</h3>
+        <p>Name: ${data.name || "Student"}</p>
+        <p>Account: ${data.role || "student"}</p>
+        <p>MCQs Attempted: ${data.totalAttempted || 0}</p>
+        <p>Correct: ${data.correctAnswers || 0}</p>
+        <p>Incorrect: ${data.incorrectAnswers || 0}</p>
+        <p>Accuracy: ${data.accuracy || 0}%</p>
+      `;
+    }
+
+  } catch (error) {
+    console.error("Profile error:", error);
+    rnMessage("Database error: " + error.message);
+  }
+});
+</script>
+
+<!-- FIRESTORE DATABASE CONNECTION -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const rnDB = firebase.firestore();
+
+const RN_ADMIN_UID = "FcHxoJMe7weNQqRucGG10343x1e2";
+
+rnAuth.onAuthStateChanged(async function(user) {
+  if (!user) return;
+
+  try {
+    const userRef = rnDB.collection("users").doc(user.uid);
+    const userDoc = await userRef.get();
+
+    if (!userDoc.exists) {
+      const role = user.uid === RN_ADMIN_UID ? "admin" : "student";
+
+      await userRef.set({
+        name: user.displayName || "Student",
+        email: user.email,
+        role: role,
+        totalAttempted: 0,
+        correctAnswers: 0,
+        incorrectAnswers: 0,
+        accuracy: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    const profile = await userRef.get();
+    const data = profile.data();
+
+    const dashboard = document.getElementById("rn-dashboard");
+
+    if (dashboard) {
+      let info = document.getElementById("rn-profile-info");
+
+      if (!info) {
+        info = document.createElement("div");
+        info.id = "rn-profile-info";
+        dashboard.appendChild(info);
+      }
+
+      info.innerHTML = `
+        <hr>
+        <h3>My Profile</h3>
+        <p>Name: ${data.name || "Student"}</p>
+        <p>Account: ${data.role || "student"}</p>
+        <p>MCQs Attempted: ${data.totalAttempted || 0}</p>
+        <p>Correct: ${data.correctAnswers || 0}</p>
+        <p>Incorrect: ${data.incorrectAnswers || 0}</p>
+        <p>Accuracy: ${data.accuracy || 0}%</p>
+      `;
+    }
+
+  } catch (error) {
+    console.error("Profile error:", error);
+    rnMessage("Database error: " + error.message);
+  }
+});
+</script>
+
 </body>
 </html>
