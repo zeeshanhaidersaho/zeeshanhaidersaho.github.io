@@ -1647,6 +1647,577 @@ rnAuth.onAuthStateChanged(user => {
   if (user) rnLoadAdminPanel(user);
 });
 </script>
+<!-- RNZEESHANHAIDERSAHO MCQ PORTAL -->
+<style>
+#rn-mcq-portal {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 20px;
+  background: #f3f7fc;
+  border-radius: 16px;
+  color: #102b46;
+}
+#rn-mcq-portal h2 { color: #103c60; }
+.rn-mcq-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+}
+.rn-mcq-topic {
+  background: white;
+  border: 1px solid #dce7f2;
+  border-radius: 12px;
+  padding: 16px;
+}
+.rn-mcq-topic button, #rn-mcq-portal button {
+  background: #103c60;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.rn-mcq-topic button { width: 100%; }
+.rn-mcq-question {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+.rn-mcq-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #edf3f9 !important;
+  color: #102b46 !important;
+  margin: 9px 0 !important;
+  padding: 13px !important;
+}
+.rn-mcq-option.rn-correct {
+  background: #d8f5df !important;
+  color: #14532d !important;
+}
+.rn-mcq-option.rn-wrong {
+  background: #ffe0e0 !important;
+  color: #991b1b !important;
+}
+#rn-mcq-feedback { font-weight: bold; margin-top: 12px; }
+#rn-mcq-progress {
+  background: #dce7f2;
+  height: 9px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#rn-mcq-progress-bar {
+  height: 9px;
+  width: 0;
+  background: #16aaa7;
+}
+.rn-mcq-muted { color: #536b80; font-size: 14px; }
+</style>
+
+<section id="rn-mcq-portal">
+  <h2>RNZEESHANHAIDERSAHO Nursing MCQ Portal</h2>
+  <p>Test your nursing knowledge with topic-wise examinations.</p>
+
+  <div id="rn-mcq-student"></div>
+
+  <div id="rn-mcq-home">
+    <h3>Select Your Examination</h3>
+    <p class="rn-mcq-muted">Each examination contains 30 MCQs. Each correct answer carries one mark.</p>
+    <div id="rn-mcq-topics" class="rn-mcq-topics"></div>
+  </div>
+
+  <div id="rn-mcq-test" style="display:none;">
+    <h3 id="rn-mcq-topic-title"></h3>
+    <p id="rn-mcq-counter"></p>
+    <div id="rn-mcq-progress"><div id="rn-mcq-progress-bar"></div></div>
+    <div class="rn-mcq-question">
+      <h3 id="rn-mcq-question-text"></h3>
+      <div id="rn-mcq-options"></div>
+      <div id="rn-mcq-feedback"></div>
+    </div>
+    <button id="rn-mcq-next" type="button" disabled>Next Question</button>
+    <button id="rn-mcq-exit" type="button">Back to Topics</button>
+  </div>
+
+  <div id="rn-mcq-result" style="display:none;">
+    <h3>Examination Result</h3>
+    <h2 id="rn-mcq-score"></h2>
+    <p id="rn-mcq-result-details"></p>
+    <p id="rn-mcq-save-status"></p>
+    <button id="rn-mcq-home-button" type="button">Back to Topics</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const topics = [
+    ["ABG Analysis", "abg"],
+    ["Mechanical Ventilation", "ventilation"],
+    ["ECG Interpretation", "ecg"],
+    ["Cardiac ICU Nursing", "cardiac"],
+    ["Emergency Nursing", "emergency"],
+    ["Medical-Surgical Nursing", "medical"],
+    ["Nursing Procedures", "procedures"],
+    ["Pharmacology", "pharmacology"]
+  ];
+
+  window.RNMCQ_BANK = window.RNMCQ_BANK || {};
+
+  const el = id => document.getElementById(id);
+  let currentTopic = "";
+  let currentQuestions = [];
+  let questionIndex = 0;
+  let correctCount = 0;
+  let selectedAnswer = null;
+  let answerLocked = false;
+  let currentUser = null;
+
+  function showHome() {
+    el("rn-mcq-home").style.display = "block";
+    el("rn-mcq-test").style.display = "none";
+    el("rn-mcq-result").style.display = "none";
+  }
+
+  function renderTopics() {
+    const holder = el("rn-mcq-topics");
+    holder.innerHTML = "";
+
+    topics.forEach(topic => {
+      const card = document.createElement("div");
+      card.className = "rn-mcq-topic";
+
+      const heading = document.createElement("h3");
+      heading.textContent = topic[0];
+
+      const description = document.createElement("p");
+      description.className = "rn-mcq-muted";
+      description.textContent = "30 Questions | 30 Marks";
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Start Test";
+      button.addEventListener("click", () => startTest(topic[1], topic[0]));
+
+      card.append(heading, description, button);
+      holder.appendChild(card);
+    });
+  }
+
+  function startTest(topicKey, topicName) {
+    const bank = window.RNMCQ_BANK[topicKey];
+
+    if (!Array.isArray(bank) || bank.length !== 30) {
+      alert("This topic's 30 questions are not loaded yet. Please wait for the complete question bank.");
+      return;
+    }
+
+    currentTopic = topicKey;
+    currentQuestions = bank;
+    questionIndex = 0;
+    correctCount = 0;
+    selectedAnswer = null;
+    answerLocked = false;
+
+    el("rn-mcq-home").style.display = "none";
+    el("rn-mcq-test").style.display = "block";
+    el("rn-mcq-result").style.display = "none";
+    el("rn-mcq-topic-title").textContent = topicName;
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const q = currentQuestions[questionIndex];
+    selectedAnswer = null;
+    answerLocked = false;
+
+    el("rn-mcq-counter").textContent =
+      "Question " + (questionIndex + 1) + " of 30";
+    el("rn-mcq-progress-bar").style.width =
+      ((questionIndex / 30) * 100) + "%";
+    el("rn-mcq-question-text").textContent =
+      (questionIndex + 1) + ". " + q.q;
+    el("rn-mcq-feedback").textContent = "";
+    el("rn-mcq-next").disabled = true;
+    el("rn-mcq-next").textContent =
+      questionIndex === 29 ? "Finish Examination" : "Next Question";
+
+    const options = el("rn-mcq-options");
+    options.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rn-mcq-option";
+      button.textContent = String.fromCharCode(65 + index) + ". " + option;
+      button.addEventListener("click", () => chooseAnswer(index));
+      options.appendChild(button);
+    });
+  }
+
+  function chooseAnswer(index) {
+    if (answerLocked) return;
+
+    answerLocked = true;
+    selectedAnswer = index;
+    const q = currentQuestions[questionIndex];
+    const buttons = el("rn-mcq-options").querySelectorAll("button");
+
+    buttons.forEach((button, i) => {
+      button.disabled = true;
+      if (i === q.a) button.classList.add("rn-correct");
+      if (i === index && index !== q.a) button.classList.add("rn-wrong");
+    });
+
+    if (index === q.a) {
+      correctCount++;
+      el("rn-mcq-feedback").textContent = "Correct answer!";
+      el("rn-mcq-feedback").style.color = "#15803d";
+    } else {
+      el("rn-mcq-feedback").textContent =
+        "Incorrect. Correct answer: " + q.o[q.a];
+      el("rn-mcq-feedback").style.color = "#b91c1c";
+    }
+
+    el("rn-mcq-next").disabled = false;
+  }
+
+  el("rn-mcq-next").addEventListener("click", () => {
+    if (!answerLocked) return;
+
+    if (questionIndex < 29) {
+      questionIndex++;
+      showQuestion();
+    } else {
+      finishTest();
+    }
+  });
+
+  async function finishTest() {
+    const total = currentQuestions.length;
+    const incorrect = total - correctCount;
+    const accuracy = Math.round((correctCount / total) * 100);
+
+    el("rn-mcq-test").style.display = "none";
+    el("rn-mcq-result").style.display = "block";
+    el("rn-mcq-score").textContent = correctCount + " / " + total;
+    el("rn-mcq-result-details").textContent =
+      "Correct: " + correctCount +
+      " | Incorrect: " + incorrect +
+      " | Accuracy: " + accuracy + "%";
+    el("rn-mcq-save-status").textContent = "Saving your result...";
+
+    try {
+      if (!currentUser) throw new Error("Please log in to save your result.");
+      if (!window.rnDB) throw new Error("Firebase database is not available.");
+
+      await window.rnDB.collection("quizAttempts").add({
+        userId: currentUser.uid,
+        email: currentUser.email || "",
+        topic: currentTopic,
+        totalQuestions: total,
+        correctAnswers: correctCount,
+        incorrectAnswers: incorrect,
+        accuracy: accuracy,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      el("rn-mcq-save-status").textContent =
+        "Your result has been saved successfully.";
+    } catch (error) {
+      el("rn-mcq-save-status").textContent =
+        "Result could not be saved: " + error.message;
+    }
+  }
+
+  el("rn-mcq-exit").addEventListener("click", showHome);
+  el("rn-mcq-home-button").addEventListener("click", showHome);
+
+  if (window.rnAuth) {
+    window.rnAuth.onAuthStateChanged(user => {
+      currentUser = user;
+      el("rn-mcq-student").textContent = user
+        ? "Logged in as: " + (user.email || "Student")
+        : "Please log in to take and save an examination.";
+    });
+  }
+
+  renderTopics();
+})();
+</script>
+  
+<script>
+(function () {
+  const bank = {
+    abg: [
+      ["Normal arterial pH?",["7.15–7.25","7.35–7.45","7.45–7.55","7.55–7.65"],1],
+      ["Normal PaCO2?",["20–30","35–45","45–55","55–65"],1],
+      ["Normal HCO3?",["12–18","18–22","22–26","28–32"],2],
+      ["Normal PaO2 in adults?",["40–50","60–70","80–100","110–120"],2],
+      ["pH 7.25 indicates?",["Alkalemia","Acidemia","Normal","Compensation"],1],
+      ["High PaCO2 causes?",["Respiratory acidosis","Respiratory alkalosis","Metabolic acidosis","Metabolic alkalosis"],0],
+      ["Low PaCO2 causes?",["Metabolic acidosis","Respiratory alkalosis","Respiratory acidosis","Metabolic alkalosis"],1],
+      ["Low HCO3 indicates?",["Metabolic acidosis","Metabolic alkalosis","Respiratory alkalosis","Normal"],0],
+      ["High HCO3 indicates?",["Respiratory acidosis","Metabolic alkalosis","Metabolic acidosis","Hypoxemia"],1],
+      ["Common cause of metabolic acidosis?",["Vomiting","Diarrhea","Hyperventilation","Antacid excess"],1],
+      ["Common cause of metabolic alkalosis?",["Diarrhea","Renal failure","Prolonged vomiting","DKA"],2],
+      ["Kussmaul breathing is associated with?",["DKA","Asthma","Stroke","Heart block"],0],
+      ["Respiratory compensation for metabolic acidosis?",["Hypoventilation","Hyperventilation","Apnea","Bradypnea"],1],
+      ["Respiratory compensation for metabolic alkalosis?",["Hyperventilation","Hypoventilation","Tachypnea","Deep breathing"],1],
+      ["Which value determines acidity?",["PaO2","pH","HCO3","Sodium"],1],
+      ["pH 7.30, PaCO2 55, HCO3 24?",["Respiratory acidosis","Metabolic acidosis","Respiratory alkalosis","Normal"],0],
+      ["pH 7.50, PaCO2 30, HCO3 24?",["Metabolic alkalosis","Respiratory alkalosis","Respiratory acidosis","Metabolic acidosis"],1],
+      ["pH 7.28, HCO3 18, PaCO2 40?",["Metabolic acidosis","Respiratory acidosis","Metabolic alkalosis","Normal"],0],
+      ["pH 7.48, HCO3 30, PaCO2 40?",["Metabolic alkalosis","Respiratory alkalosis","Respiratory acidosis","Metabolic acidosis"],0],
+      ["Which organ regulates CO2?",["Kidneys","Lungs","Liver","Pancreas"],1],
+      ["Which organ regulates bicarbonate?",["Kidneys","Lungs","Heart","Spleen"],0],
+      ["ABG sample is commonly taken from?",["Radial artery","Cephalic vein","Femoral vein only","Capillary"],0],
+      ["Before radial ABG, which test may assess collateral circulation?",["Allen test","Romberg test","Babinski test","Tinel test"],0],
+      ["After ABG puncture, apply pressure to prevent?",["Infection only","Hematoma and bleeding","Fever","Hypoglycemia"],1],
+      ["A PaO2 of 55 mmHg suggests?",["Normal oxygenation","Hypoxemia","Hyperglycemia","Alkalosis"],1],
+      ["Which condition may cause respiratory alkalosis?",["Hypoventilation","Anxiety with hyperventilation","Renal failure","Severe diarrhea"],1],
+      ["Mixed disorder means?",["One acid-base problem","Two or more primary disorders","Normal ABG","Only hypoxemia"],1],
+      ["Base excess helps assess?",["Metabolic component","Heart rhythm","Hemoglobin type","Platelet count"],0],
+      ["ABG pH 7.40 is?",["Acidic","Alkaline","Within normal range","Always compensated"],2],
+      ["Priority in severe hypoxemia?",["Assess airway and oxygenation","Give oral fluids","Encourage walking","Delay assessment"],0]
+    ],
+    ventilation: [
+      ["What does a ventilator primarily support?",["Kidney function","Breathing and gas exchange","Digestion","Liver function"],1],
+      ["What does FiO2 mean?",["Airway pressure","Fraction of inspired oxygen","Respiratory rate","Tidal volume"],1],
+      ["Room air FiO2 is approximately?",["21%","30%","50%","100%"],0],
+      ["What does PEEP help prevent?",["Alveolar collapse","Bradycardia","Hypoglycemia","Anemia"],0],
+      ["PEEP stands for?",["Positive end-expiratory pressure","Peak expiratory energy pressure","Patient end-expiratory pulse","Positive emergency pressure"],0],
+      ["Tidal volume is?",["Air moved per breath","Breaths per minute","Oxygen percentage","Airway resistance"],0],
+      ["Which mode delivers preset breaths regardless of patient effort?",["Assist-control","CPAP only","T-piece","Room air"],0],
+      ["SIMV stands for?",["Synchronized intermittent mandatory ventilation","Simple invasive mechanical ventilation","Synchronized inspiratory minute volume","Spontaneous intermittent maximum ventilation"],0],
+      ["Pressure support ventilation assists?",["Spontaneous breaths","Only cardiac contractions","Kidney filtration","Cough reflex only"],0],
+      ["CPAP provides?",["Continuous positive airway pressure","Intermittent negative pressure","Only oxygen flow","No airway pressure"],0],
+      ["BiPAP uses?",["Two pressure levels","No pressure","Only one fixed pressure","Negative pressure only"],0],
+      ["High-pressure ventilator alarm may indicate?",["Secretions or kinked tubing","Disconnection","Low oxygen supply only","Power failure only"],0],
+      ["Low-pressure alarm may indicate?",["Circuit disconnection or leak","Bronchospasm","Coughing","Secretions"],0],
+      ["What should be checked first during an alarm?",["Patient condition","Documentation","Meal chart","Visitors"],0],
+      ["A common sign of ventilator-associated pneumonia?",["New fever and infiltrate","Improved appetite","Low temperature only","Clear chest always"],0],
+      ["VAP prevention includes?",["Oral care and appropriate head elevation","Keeping patient flat always","Avoiding hand hygiene","Routine unnecessary circuit changes"],0],
+      ["Usual head-of-bed elevation for VAP prevention?",["0 degrees","10 degrees","30–45 degrees if appropriate","90 degrees always"],2],
+      ["What is a cuff used for?",["Help seal airway around ET tube","Measure blood pressure","Deliver IV drugs","Measure temperature"],0],
+      ["Excessive cuff pressure may cause?",["Tracheal injury","Improved circulation","Hypoglycemia","Kidney stones"],0],
+      ["What is a spontaneous breathing trial?",["Assessment of readiness to breathe with less support","A blood test","A feeding method","A suction procedure"],0],
+      ["A common readiness factor for weaning?",["Improved cause of respiratory failure","Increasing vasopressor need","Severe instability","Worsening oxygenation"],0],
+      ["What does ET tube stand for?",["Endotracheal tube","External thoracic tube","Emergency transfer tube","Endoscopic treatment"],0],
+      ["Where should ET tube placement be confirmed?",["Clinical assessment and waveform capnography","Only by hearing the voice","Only by pulse","By urine output"],0],
+      ["What does minute ventilation equal?",["Tidal volume × respiratory rate","FiO2 × PEEP","Heart rate × BP","PaO2 × PaCO2"],0],
+      ["A common complication of positive-pressure ventilation?",["Barotrauma","Appendicitis","Cataract","Hypothyroidism"],0],
+      ["ARDS commonly requires?",["Lung-protective ventilation","Very large tidal volumes","No oxygen monitoring","Routine disconnection"],0],
+      ["What is auto-PEEP?",["Air trapping causing intrinsic PEEP","Low oxygen in room air","A cuff leak","A disconnected circuit"],0],
+      ["Why humidify ventilator gases?",["Prevent drying of airway secretions","Increase blood sugar","Lower heart rate","Prevent anemia"],0],
+      ["Before suctioning, the nurse should?",["Assess need and oxygenation","Suction routinely every minute","Ignore SpO2","Disconnect without assessment"],0],
+      ["During ventilator care, priority monitoring includes?",["SpO2, respiratory status and alarms","Hair growth","Vision only","Bowel sounds only"],0]
+    ],
+    ecg: [
+      ["ECG records electrical activity of?",["Heart","Lungs","Kidneys","Brain"],0],
+      ["How many standard ECG leads?",["6","10","12","15"],2],
+      ["P wave represents?",["Atrial depolarization","Ventricular depolarization","Ventricular repolarization","AV valve closure"],0],
+      ["QRS complex represents?",["Atrial contraction","Ventricular depolarization","Ventricular repolarization","SA node recovery"],1],
+      ["T wave represents?",["Ventricular repolarization","Atrial depolarization","Ventricular depolarization","AV conduction"],0],
+      ["Normal PR interval?",["0.04–0.08 sec","0.12–0.20 sec","0.24–0.30 sec","0.30–0.40 sec"],1],
+      ["Normal QRS duration is generally?",["Less than 0.12 sec","0.20–0.30 sec","0.30–0.40 sec","More than 0.40 sec"],0],
+      ["Normal adult resting heart rate?",["20–40","40–60","60–100","110–150"],2],
+      ["Which rhythm is chaotic with no organized P waves?",["Atrial fibrillation","Sinus rhythm","First-degree AV block","Sinus bradycardia"],0],
+      ["Atrial flutter commonly shows?",["Sawtooth flutter waves","Tall peaked T waves","Absent QRS always","Flat baseline only"],0],
+      ["ST elevation may indicate?",["Acute myocardial injury","Hypoglycemia","Normal sinus rhythm","Anemia only"],0],
+      ["What is a common feature of sinus bradycardia?",["Rate below 60 with sinus P waves","Rate above 150","No QRS complexes","Irregular wide complexes always"],0],
+      ["Sinus tachycardia rate is usually?",["Below 40","Below 60","Above 100","Exactly 60"],2],
+      ["Ventricular fibrillation is?",["A life-threatening disorganized rhythm","A normal rhythm","A mild sinus rhythm","A type of heart block"],0],
+      ["Pulseless VT requires?",["Immediate CPR and defibrillation","Oral fluids","Routine ECG in one hour","Walking"],0],
+      ["Which rhythm is generally shockable?",["Ventricular fibrillation","Asystole","PEA","Sinus rhythm"],0],
+      ["Asystole appears as?",["No discernible ventricular electrical activity","Sawtooth waves","Regular P-QRS-T","Fast narrow complexes"],0],
+      ["First-degree AV block shows?",["Prolonged PR interval","Short PR interval","Absent P waves","ST elevation always"],0],
+      ["Which lead is commonly used for rhythm monitoring?",["Lead II","aVR only","V6 only","None"],0],
+      ["A 12-lead ECG uses how many electrodes?",["6","8","10","12"],2],
+      ["What should be done before ECG recording?",["Prepare skin and place electrodes correctly","Apply lotion","Ask patient to exercise","Remove all monitoring"],0],
+      ["Hyperkalemia may cause?",["Peaked T waves","U waves only","Short QT always","Normal ECG always"],0],
+      ["Hypokalemia may cause?",["Prominent U waves","Peaked T waves","ST elevation always","No ECG change ever"],0],
+      ["Which interval includes ventricular depolarization and repolarization?",["QT interval","PR interval","RR interval","PP interval"],0],
+      ["What does the RR interval help calculate?",["Heart rate","Temperature","Blood glucose","Oxygen flow"],0],
+      ["A regular rhythm has?",["Consistent intervals","Random intervals","No QRS complexes","Only T waves"],0],
+      ["Before interpreting an ECG, first check?",["Patient and clinical condition","Only paper color","Patient's height","Room temperature"],0],
+      ["Which condition can cause a wide QRS?",["Bundle branch block","Normal PR interval","Sinus arrhythmia only","First-degree AV block only"],0],
+      ["Defibrillation is used for?",["VF and pulseless VT","Asystole","Sinus bradycardia with pulse","Normal sinus rhythm"],0],
+      ["ECG artifact may result from?",["Patient movement or poor electrode contact","Correct electrode placement","Normal breathing only","Normal heart rate"],0]
+    ],
+    cardiac: [
+      ["The heart has how many chambers?",["2","3","4","5"],2],
+      ["The natural pacemaker is?",["SA node","AV node","Bundle branches","Purkinje fibres"],0],
+      ["The AV node normally delays?",["Electrical conduction to ventricles","Blood flow to lungs","Coronary blood flow","Valve closure"],0],
+      ["Which chamber pumps blood to the body?",["Right atrium","Right ventricle","Left atrium","Left ventricle"],3],
+      ["Which chamber pumps blood to lungs?",["Right ventricle","Left ventricle","Left atrium","Right atrium"],0],
+      ["Coronary arteries supply?",["Heart muscle","Brain","Liver","Kidneys"],0],
+      ["A common symptom of myocardial infarction?",["Chest pressure or discomfort","Itchy skin only","Ear pain only","Hair loss"],0],
+      ["A cardiac biomarker used for MI?",["Troponin","Amylase","Bilirubin","Albumin"],0],
+      ["What does ejection fraction assess?",["Percentage of blood ejected from ventricle","Blood sugar","Lung capacity","Kidney function"],0],
+      ["A common normal EF range?",["10–20%","25–35%","55–70%","85–95%"],2],
+      ["Heart failure with fluid overload may cause?",["Pulmonary crackles and edema","Dry skin only","Improved oxygenation always","Low temperature only"],0],
+      ["A common sign of left-sided heart failure?",["Pulmonary congestion","Ascites only","Leg fracture","Jaundice"],0],
+      ["A common sign of right-sided heart failure?",["Peripheral edema","Hemoptysis always","Dry cough only","Visual loss"],0],
+      ["Which electrolyte is important for cardiac rhythm?",["Potassium","Chloride only","Phosphate only","Iron only"],0],
+      ["Hypokalemia increases risk of?",["Dysrhythmias","Improved conduction always","Hypertension only","Hyperthermia"],0],
+      ["What does CVP reflect approximately?",["Right atrial pressure","Left ventricular EF","Arterial oxygen","Brain pressure"],0],
+      ["A common method to assess fluid status?",["Clinical examination and trends","Hair color","Pupil size only","Height alone"],0],
+      ["Nitroglycerin may reduce?",["Preload and myocardial oxygen demand","Blood glucose","Body temperature","Platelet count"],0],
+      ["Before giving nitroglycerin, check?",["Blood pressure","Hair color","Visual acuity","Bowel sounds"],0],
+      ["Aspirin in suspected MI helps?",["Inhibit platelet aggregation","Increase clotting","Lower glucose","Increase heart rate"],0],
+      ["A common complication after MI?",["Arrhythmia","Appendicitis","Cataract","Otitis"],0],
+      ["Cardiogenic shock is caused by?",["Pump failure of the heart","Severe dehydration only","Allergic reaction only","Simple fever"],0],
+      ["A sign of poor cardiac output?",["Cool clammy skin and reduced urine output","Warm dry skin always","Increased urine output","Normal mentation always"],0],
+      ["IABP primarily helps by?",["Improving coronary perfusion and reducing afterload","Increasing blood glucose","Replacing kidneys","Ventilating lungs"],0],
+      ["IABP inflates during?",["Diastole","Systole","Atrial depolarization only","Expiration"],0],
+      ["IABP deflates before?",["Systole","Diastole","Atrial contraction only","Inspiration"],0],
+      ["A priority after cardiac catheterization?",["Assess access site and distal circulation","Encourage immediate running","Ignore bleeding","Remove dressing routinely"],0],
+      ["Pericardial tamponade may cause?",["Hypotension and raised venous pressure","Severe hypertension always","Increased urine output","Bradycardia only"],0],
+      ["A common sign of pulmonary edema?",["Severe breathlessness and crackles","Clear lungs always","Isolated rash","Joint pain"],0],
+      ["In cardiac ICU, priority monitoring includes?",["ECG, hemodynamics and perfusion","Hair growth","Vision only","Skin pigmentation"],0]
+    ],
+    emergency: [
+      ["First priority in an emergency assessment?",["Airway","Nutrition","Sleep","Discharge planning"],0],
+      ["ABCDE stands for?",["Airway, Breathing, Circulation, Disability, Exposure","Assessment, Blood, Cardiac, Drug, Examination","Airway, Blood, Care, Diagnosis, Evaluation","Alert, Breathing, CPR, Drugs, ECG"],0],
+      ["Adult CPR compression rate?",["40–60/min","60–80/min","100–120/min","140–160/min"],2],
+      ["Adult CPR compression depth?",["1–2 cm","3–4 cm","At least 5 cm, avoiding over 6 cm","8–10 cm"],2],
+      ["Adult CPR compression-to-ventilation ratio without advanced airway?",["15:2","30:2","5:1","10:1"],1],
+      ["AED should be used?",["As soon as available","Only after 30 minutes","Only in hospital","Never by bystanders"],0],
+      ["What is the first action for severe external bleeding?",["Apply direct pressure","Give oral fluids","Encourage walking","Apply heat"],0],
+      ["A sign of hypovolemic shock?",["Tachycardia and hypotension","Bradycardia with hypertension","High urine output","Warm flushed skin always"],0],
+      ["Anaphylaxis first-line medication?",["IM epinephrine","Oral paracetamol","Insulin","Furosemide"],0],
+      ["Common first-line route for epinephrine in anaphylaxis?",["Intramuscular","Oral","Topical","Subcutaneous only"],0],
+      ["A stroke warning sign?",["Sudden facial droop or arm weakness","Gradual hair loss","Chronic knee pain","Itchy skin"],0],
+      ["FAST in stroke assessment includes?",["Face, Arms, Speech, Time","Fever, Airway, Sugar, Temperature","Face, Abdomen, Skin, Treatment","Fluids, Alertness, Speech, Trauma"],0],
+      ["In suspected stroke, urgent assessment includes?",["Blood glucose and brain imaging","Only urine test","Only chest X-ray","Only temperature"],0],
+      ["A common symptom of hypoglycemia?",["Sweating and confusion","Polyuria only","Dry skin only","Weight gain"],0],
+      ["Initial treatment for conscious patient with hypoglycemia?",["Fast-acting oral glucose","Insulin","Fluid restriction","Exercise"],0],
+      ["A patient with seizure should be?",["Protected from injury and airway assessed","Restrained forcefully","Given oral water during seizure","Left alone"],0],
+      ["During a seizure, do not?",["Put objects in the mouth","Protect the head","Time the seizure","Clear nearby hazards"],0],
+      ["A burn first-aid measure?",["Cool under cool running water","Apply ice directly","Apply butter","Break blisters"],0],
+      ["A common sign of tension pneumothorax?",["Severe respiratory distress and hypotension","Mild itching","Bradycardia only","Increased appetite"],0],
+      ["What is triage?",["Prioritizing patients by urgency","Discharging all patients","Giving meals","Routine documentation only"],0],
+      ["Which triage category needs immediate care?",["Immediate/red","Delayed/yellow","Minor/green","Expectant/black"],0],
+      ["Spinal injury suspicion requires?",["Spinal motion restriction","Neck manipulation","Immediate walking","Unnecessary twisting"],0],
+      ["A common sign of sepsis?",["Suspected infection with organ dysfunction","Isolated headache only","Normal perfusion always","Hair loss"],0],
+      ["In suspected sepsis, an important early action?",["Prompt assessment, cultures as indicated and timely treatment","Delay all treatment","Restrict all monitoring","Encourage exercise"],0],
+      ["A common sign of respiratory distress?",["Accessory muscle use","Normal speech always","Normal respiratory effort","Warm hands only"],0],
+      ["In poisoning, first priority?",["Ensure safety and assess ABCs","Induce vomiting routinely","Give milk to everyone","Ignore substance history"],0],
+      ["A patient with chest pain needs?",["Rapid assessment and ECG","Routine appointment next week","Immediate meal","No monitoring"],0],
+      ["An unconscious patient who is breathing normally may need?",["Recovery position if no trauma concern","Oral fluids","Standing exercise","Food"],0],
+      ["What is the purpose of emergency oxygen?",["Treat or prevent hypoxemia when indicated","Treat every disease","Replace circulation","Lower blood glucose"],0],
+      ["After emergency intervention, the nurse should?",["Reassess response","Stop all monitoring","Ignore vital signs","Delay documentation indefinitely"],0]
+    ],
+    medical: [
+      ["Diabetes mellitus is characterized by?",["Hyperglycemia","Hypoglycemia always","Low sodium only","High calcium only"],0],
+      ["Insulin primarily lowers?",["Blood glucose","Blood pressure","Body temperature","Heart rate"],0],
+      ["A common symptom of hyperglycemia?",["Polyuria and polydipsia","Bradycardia only","Hair loss","Hearing loss"],0],
+      ["A common symptom of dehydration?",["Dry mucous membranes","Excessive tears","Edema always","Increased urine output"],0],
+      ["Hypertension is a major risk factor for?",["Stroke and cardiovascular disease","Appendicitis","Asthma only","Cataract only"],0],
+      ["A common symptom of pneumonia?",["Cough and fever","Joint deformity","Hearing loss","Hair loss"],0],
+      ["Which isolation is commonly used for pulmonary TB?",["Airborne precautions","Contact only","Droplet only","No precautions"],0],
+      ["Which device is used for airborne isolation?",["Fit-tested N95 or equivalent respirator","Simple gloves only","Surgical cap","Shoe covers only"],0],
+      ["COPD commonly causes?",["Persistent airflow limitation","Acute kidney stones","Liver failure always","Hypoglycemia"],0],
+      ["A common COPD symptom?",["Chronic cough and breathlessness","Sudden blindness","Joint swelling only","Abdominal rash"],0],
+      ["Asthma is characterized by?",["Variable airway inflammation and narrowing","Permanent kidney damage","Low platelets","Bone infection"],0],
+      ["A rescue inhaler commonly contains?",["Short-acting bronchodilator","Antibiotic","Insulin","Anticoagulant"],0],
+      ["Chronic kidney disease affects?",["Kidney function over time","Lung function only","Vision only","Skin pigment only"],0],
+      ["A common complication of renal failure?",["Fluid and electrolyte imbalance","Improved filtration","Low urea always","Increased hemoglobin always"],0],
+      ["Liver cirrhosis involves?",["Scarring of liver tissue","Acute lung collapse","Heart valve infection","Bone fracture"],0],
+      ["A common sign of upper GI bleeding?",["Hematemesis","Hematuria","Epistaxis only","Polyuria"],0],
+      ["Melena means?",["Black tarry stool","Bright red urine","Yellow sputum","Clear vomit"],0],
+      ["A common symptom of appendicitis?",["Right lower abdominal pain","Left shoulder pain only","Ear pain","Calf swelling"],0],
+      ["A common sign of intestinal obstruction?",["Abdominal distension and vomiting","Increased appetite","Clear urine only","Bradycardia always"],0],
+      ["A common symptom of anemia?",["Fatigue and pallor","Excessive energy","High oxygen saturation always","Weight gain only"],0],
+      ["Which blood component carries oxygen?",["Red blood cells","Platelets","Plasma proteins only","White blood cells"],0],
+      ["Platelets are important for?",["Blood clotting","Oxygen transport","Hormone production","Digestion"],0],
+      ["A common sign of DVT?",["Unilateral leg swelling and pain","Bilateral hair loss","Ear discharge","Abdominal rash"],0],
+      ["A serious complication of DVT?",["Pulmonary embolism","Cataract","Otitis media","Appendicitis"],0],
+      ["A common symptom of hypothyroidism?",["Fatigue and cold intolerance","Heat intolerance only","Tachycardia always","Weight loss always"],0],
+      ["A common symptom of hyperthyroidism?",["Heat intolerance and tachycardia","Cold intolerance only","Bradycardia always","Weight gain always"],0],
+      ["Pressure injuries are associated with?",["Prolonged pressure and tissue damage","Excessive hydration only","High vision","Normal mobility"],0],
+      ["A key pressure injury prevention measure?",["Regular repositioning and skin assessment","Massage reddened bony areas","Keep skin wet","Ignore nutrition"],0],
+      ["A common sign of infection?",["Fever","Hair growth","Improved appetite always","Low pulse always"],0],
+      ["A key nursing action for infection prevention?",["Hand hygiene","Sharing equipment without cleaning","Skipping PPE","Reusing single-use devices"],0]
+    ],
+    procedures: [
+      ["Before any procedure, the nurse should?",["Verify patient identity","Assume identity","Skip explanation","Ignore allergies"],0],
+      ["Aseptic technique aims to?",["Prevent contamination by microorganisms","Increase bacterial growth","Replace hand hygiene","Avoid patient identification"],0],
+      ["The preferred site for adult peripheral IV insertion is often?",["A suitable vein in the upper extremity","An artery","An infected area","A joint crease whenever avoidable"],0],
+      ["An IV infiltration may cause?",["Swelling and coolness at site","Warmth and no swelling always","Improved flow","Hypertension only"],0],
+      ["Phlebitis may cause?",["Redness, warmth and pain along vein","Painless clear skin always","Low temperature only","Blurred vision"],0],
+      ["Before administering medication, verify?",["Right patient, drug, dose, route and time","Only drug color","Only room number","Only bed number"],0],
+      ["A urinary catheter should be inserted using?",["Aseptic technique","Clean gloves only in all cases","No hand hygiene","Unclean equipment"],0],
+      ["To reduce catheter-associated UTI risk?",["Maintain a closed drainage system","Disconnect tubing routinely","Keep bag above bladder","Insert catheter without indication"],0],
+      ["Urine drainage bag should be kept?",["Below bladder level","Above bladder level","On patient's abdomen","On the floor"],0],
+      ["A wound dressing change requires?",["Hand hygiene and appropriate aseptic technique","No assessment","Touching sterile parts","Reusing contaminated gauze"],0],
+      ["A sterile field is contaminated when?",["A sterile item touches a nonsterile surface","It remains dry","It is above waist level","It is continuously observed"],0],
+      ["Before blood transfusion, verify?",["Patient and blood product according to policy","Only bag color","Only patient's bed","Only blood volume"],0],
+      ["A possible acute transfusion reaction sign?",["Fever, chills or breathlessness","Improved energy only","Hair loss","Increased appetite"],0],
+      ["If a transfusion reaction is suspected, first?",["Stop transfusion and follow protocol","Increase transfusion rate","Discard all documentation","Ignore symptoms"],0],
+      ["A nasogastric tube placement should be confirmed?",["By an approved method such as pH testing or X-ray as indicated","By injecting air and listening alone","By tube color","By patient guess"],0],
+      ["Before enteral feeding, assess?",["Tube placement and patient tolerance per policy","Hair color","Vision","Foot size"],0],
+      ["A common indication for suctioning?",["Audible secretions or signs of airway obstruction","Routine schedule regardless of need","Normal clear airway","No assessment"],0],
+      ["During suctioning, avoid?",["Prolonged suction passes","Monitoring oxygenation","Using appropriate technique","Assessing patient"],0],
+      ["A common adult intramuscular injection site?",["Deltoid muscle","Radial artery","Carotid artery","Patella"],0],
+      ["Subcutaneous injections are given into?",["Subcutaneous tissue","Bone","Artery","Joint space"],0],
+      ["A common insulin injection site?",["Abdomen","Carotid artery","Eye","Nail bed"],0],
+      ["Pulse oximetry estimates?",["Peripheral oxygen saturation","Blood glucose","Hemoglobin level directly","Blood pressure"],0],
+      ["A blood pressure cuff that is too small may give?",["Falsely high reading","Falsely low reading always","No reading ever","Normal reading always"],0],
+      ["For an accurate temperature reading, consider?",["Correct device and measurement site","Only patient height","Room decoration","Meal preference"],0],
+      ["A specimen label should include?",["Correct patient identifiers and collection details","Only ward name","Only diagnosis","No identifiers"],0],
+      ["Before an invasive procedure, confirm?",["Consent and correct procedure/site as required","Only meal time","Only visitor name","Nothing"],0],
+      ["A common purpose of incentive spirometry?",["Encourage deep breathing and lung expansion","Measure blood sugar","Treat anemia","Measure cardiac output"],0],
+      ["After surgery, early mobilization helps reduce?",["Complications such as DVT when appropriate","Oxygen delivery","Need for assessment","Hand hygiene"],0],
+      ["A key observation after an operation?",["Airway, breathing, circulation and wound","Only appetite","Only sleep","Only hair"],0],
+      ["Clinical documentation should be?",["Accurate, timely and objective","Delayed and guessed","Altered to hide errors","Shared with unauthorized people"],0]
+    ],
+    pharmacology: [
+      ["Pharmacology is the study of?",["Drugs and their effects","Microorganisms only","Bones only","Nutrition only"],0],
+      ["The generic name refers to?",["Nonproprietary drug name","Company brand name only","Chemical factory","Patient name"],0],
+      ["An adverse drug reaction is?",["An unwanted harmful response to a medicine","Expected therapeutic benefit","A medication label","A normal vital sign"],0],
+      ["What is a contraindication?",["A reason a drug should not be used","A drug's brand name","A normal dose","A route of administration"],0],
+      ["Which route usually provides the fastest systemic effect?",["Intravenous","Oral","Topical","Rectal"],0],
+      ["First-pass metabolism mainly occurs in?",["Liver","Lung","Skin","Bone"],0],
+      ["An analgesic is used to relieve?",["Pain","Infection","Hypertension","Hypoglycemia"],0],
+      ["An antipyretic reduces?",["Fever","Pain only","Blood pressure","Blood clotting"],0],
+      ["Antibiotics are used to treat?",["Bacterial infections","All viral infections","All allergies","All cancers"],0],
+      ["A common adverse effect of opioids?",["Respiratory depression","Increased alertness always","Hyperactivity","Improved bowel movement"],0],
+      ["Before administering an opioid, assess?",["Respiratory rate and sedation","Hair color","Visual acuity only","Appetite only"],0],
+      ["A common adverse effect of loop diuretics?",["Hypokalemia","Hyperkalemia always","Hyperglycemia always","High calcium always"],0],
+      ["Furosemide is a?",["Loop diuretic","Antibiotic","Anticoagulant","Antacid"],0],
+      ["Warfarin therapy is commonly monitored with?",["INR","Troponin","HbA1c","Amylase"],0],
+      ["Heparin is an?",["Anticoagulant","Antibiotic","Antipyretic","Antacid"],0],
+      ["A common reversal agent for heparin?",["Protamine sulfate","Vitamin K","Naloxone","Atropine"],0],
+      ["A common reversal agent for warfarin?",["Vitamin K","Protamine","Flumazenil","Adrenaline"],0],
+      ["Insulin can cause?",["Hypoglycemia","Hypercalcemia","Hypertension always","Fever always"],0],
+      ["A beta blocker commonly reduces?",["Heart rate and blood pressure","Blood glucose always","Body temperature only","Urine output only"],0],
+      ["Before giving a beta blocker, assess?",["Heart rate and blood pressure","Hair growth","Pupil color","Height"],0],
+      ["Salbutamol is a?",["Bronchodilator","Anticoagulant","Diuretic","Antifungal"],0],
+      ["A common adverse effect of salbutamol?",["Tremor and tachycardia","Bradycardia always","Severe hypoglycemia always","Constipation always"],0],
+      ["Corticosteroids may increase?",["Blood glucose","Bone density always","Immune function always","Insulin sensitivity always"],0],
+      ["A proton pump inhibitor reduces?",["Gastric acid secretion","Heart rate","Blood clotting","Blood glucose"],0],
+      ["A common adverse effect of ACE inhibitors?",["Dry cough","Hearing improvement","Hypoglycemia always","Increased potassium loss"],0],
+      ["ACE inhibitors may cause?",["Hyperkalemia","Hypokalemia always","Low sodium always","High calcium always"],0],
+      ["Digoxin toxicity may cause?",["Nausea and visual disturbances","Improved vision","Increased appetite always","Hair growth"],0],
+      ["Before administering digoxin, check?",["Apical pulse and relevant parameters","Only temperature","Only oxygen flow","Only weight"],0],
+      ["A medication error should be?",["Reported promptly according to policy","Hidden","Ignored if minor","Deleted from records"],0],
+      ["The safest medication practice includes?",["Checking allergies and patient identity","Relying on memory only","Skipping documentation","Sharing medication"],0]
+    ]
+  };
+
+  Object.keys(bank).forEach(key => {
+    window.RNMCQ_BANK[key] = bank[key].map(item => ({
+      q: item[0], o: item[1], a: item[2]
+    }));
+  });
+
+  console.log("RN MCQ Bank loaded:", Object.values(bank).reduce((n, a) => n + a.length, 0), "questions");
+})();
+</script>
 
 </body>
 </html>
