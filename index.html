@@ -528,8 +528,228 @@ footer{background:#091929;color:white;text-align:center;padding:27px 15px;font-s
 #rn-wiki .wiki-item li {
   line-height: 1.7;
 }
-</style>
+  
+/* PREMIUM RN WEBSITE DESIGN */
+html { scroll-behavior: smooth; }
 
+body {
+  background: #f3f7fc;
+  color: #24364b;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.75;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8, 27, 49, .97);
+  backdrop-filter: blur(12px);
+  padding: 18px 5%;
+  box-shadow: 0 5px 20px #06162930;
+}
+
+.logo {
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #61e5e1;
+}
+
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 10px;
+  transition: .3s;
+}
+
+nav a:hover {
+  background: #176b87;
+  border-radius: 8px;
+  color: white;
+}
+
+.hero {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 80% 20%, #16a6a155, transparent 35%),
+    linear-gradient(135deg, #07182d, #103c60, #087f91);
+  padding: 90px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  letter-spacing: -1px;
+  text-shadow: 0 5px 20px #0005;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e0f4fa;
+}
+
+.tag {
+  color: #75f1df;
+}
+
+.btn {
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #13b8b0, #087caa);
+  box-shadow: 0 6px 18px #00a6a633;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #00a6a655;
+}
+
+section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.heading h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -.5px;
+}
+
+.heading h2:after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background: #16aaa7;
+  border-radius: 5px;
+  margin: 12px auto;
+}
+
+.card, .about {
+  border: 1px solid #e5edf5;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px #10243a10;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover, .about:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #10243a1c;
+}
+
+.card {
+  border-top: 4px solid #12aaa6;
+  padding: 26px;
+}
+
+.card h3, .lesson h3 {
+  color: #087b91;
+}
+
+.lesson {
+  border: 1px solid #e1eaf2;
+  border-left: 5px solid #12aaa6;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 22px 0;
+  box-shadow: 0 6px 20px #10243a0c;
+  transition: .3s;
+}
+
+.lesson:hover {
+  box-shadow: 0 10px 25px #10243a16;
+}
+
+.dark {
+  background:
+    radial-gradient(circle at top right, #176b8730, transparent 35%),
+    #0b2038;
+}
+
+.dark .lesson {
+  background: #fff;
+}
+
+#rn-wiki .about {
+  padding: clamp(18px, 4vw, 35px);
+  background: white;
+}
+
+#rn-wiki .wiki-item {
+  background: #f8fbff;
+  border: 1px solid #dce8f2;
+  border-radius: 13px;
+  padding: 18px;
+  margin: 14px 0;
+  transition: .25s;
+}
+
+#rn-wiki .wiki-item[open] {
+  background: #fff;
+  border-color: #14aaa6;
+  box-shadow: 0 7px 20px #10243a12;
+}
+
+#rn-wiki .wiki-item summary {
+  color: #105b7c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+input, select {
+  font: inherit;
+  outline-color: #16aaa7;
+}
+
+table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: #103c60;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f0f7fb;
+}
+
+.wiki-image {
+  margin: 25px auto;
+  text-align: center;
+}
+
+.wiki-image img {
+  box-shadow: 0 8px 25px #10243a25;
+}
+
+.wiki-image figcaption {
+  color: #527086;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+footer {
+  background: #07182d;
+  border-top: 3px solid #16aaa6;
+}
+
+@media(max-width:600px) {
+  header { padding: 14px 4%; }
+  .logo { font-size: 21px; }
+  nav { gap: 5px; }
+  nav a { padding: 6px; }
+  .hero { min-height: 400px; padding: 65px 15px; }
+  .card, .lesson { padding: 19px; }
+  section { padding: 45px 5%; }
+}
+
+</style>
+ 
 <script>
 (function () {
   const search = document.getElementById("wikiSearch");
