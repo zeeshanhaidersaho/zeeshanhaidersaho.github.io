@@ -1494,5 +1494,159 @@ rnAuth.onAuthStateChanged(async function(user) {
 });
 </script>
 
+<!-- RN ADMIN DASHBOARD -->
+<section id="rn-admin-panel" style="display:none;max-width:950px;margin:30px auto;padding:22px;background:#f3f7fc;border-radius:15px;">
+  <h2>Admin Dashboard</h2>
+  <p>RNZEESHANHAIDERSAHO – Student Management</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;">
+    <div style="background:white;padding:18px;border-radius:10px;flex:1;min-width:130px;">
+      <h3 id="rn-total-students">0</h3>
+      <p>Registered Students</p>
+    </div>
+    <div style="background:white;padding:18px;border-radius:10px;flex:1;min-width:130px;">
+      <h3 id="rn-total-mcqs">0</h3>
+      <p>Total MCQs Attempted</p>
+    </div>
+  </div>
+
+  <h3>Student Records</h3>
+  <div id="rn-student-list">Loading students...</div>
+</section>
+
+<script>
+async function rnLoadAdminPanel(user) {
+  if (!user || user.uid !== RN_ADMIN_UID) return;
+
+  const panel = document.getElementById("rn-admin-panel");
+  panel.style.display = "block";
+
+  try {
+    const snapshot = await rnDB.collection("users")
+      .where("role", "==", "student").get();
+
+    let totalMCQs = 0;
+    const list = document.getElementById("rn-student-list");
+    list.innerHTML = "";
+
+    document.getElementById("rn-total-students").textContent =
+      snapshot.size;
+
+    snapshot.forEach(doc => {
+      const student = doc.data();
+      totalMCQs += Number(student.totalAttempted || 0);
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:white;padding:15px;margin:10px 0;border-radius:10px;";
+
+      const heading = document.createElement("h4");
+      heading.textContent = student.name || "Student";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Email: " + (student.email || "N/A") +
+        " | Attempted: " + (student.totalAttempted || 0) +
+        " | Correct: " + (student.correctAnswers || 0) +
+        " | Accuracy: " + (student.accuracy || 0) + "%";
+
+      card.append(heading, details);
+      list.appendChild(card);
+    });
+
+    if (snapshot.empty) {
+      list.textContent = "No student profiles found yet.";
+    }
+
+    document.getElementById("rn-total-mcqs").textContent = totalMCQs;
+
+  } catch (error) {
+    document.getElementById("rn-student-list").textContent =
+      "Unable to load records: " + error.message;
+  }
+}
+
+rnAuth.onAuthStateChanged(user => {
+  if (user) rnLoadAdminPanel(user);
+});
+</script>
+
+<!-- RN ADMIN DASHBOARD -->
+<section id="rn-admin-panel" style="display:none;max-width:950px;margin:30px auto;padding:22px;background:#f3f7fc;border-radius:15px;">
+  <h2>Admin Dashboard</h2>
+  <p>RNZEESHANHAIDERSAHO – Student Management</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;">
+    <div style="background:white;padding:18px;border-radius:10px;flex:1;min-width:130px;">
+      <h3 id="rn-total-students">0</h3>
+      <p>Registered Students</p>
+    </div>
+    <div style="background:white;padding:18px;border-radius:10px;flex:1;min-width:130px;">
+      <h3 id="rn-total-mcqs">0</h3>
+      <p>Total MCQs Attempted</p>
+    </div>
+  </div>
+
+  <h3>Student Records</h3>
+  <div id="rn-student-list">Loading students...</div>
+</section>
+
+<script>
+async function rnLoadAdminPanel(user) {
+  if (!user || user.uid !== RN_ADMIN_UID) return;
+
+  const panel = document.getElementById("rn-admin-panel");
+  panel.style.display = "block";
+
+  try {
+    const snapshot = await rnDB.collection("users")
+      .where("role", "==", "student").get();
+
+    let totalMCQs = 0;
+    const list = document.getElementById("rn-student-list");
+    list.innerHTML = "";
+
+    document.getElementById("rn-total-students").textContent =
+      snapshot.size;
+
+    snapshot.forEach(doc => {
+      const student = doc.data();
+      totalMCQs += Number(student.totalAttempted || 0);
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:white;padding:15px;margin:10px 0;border-radius:10px;";
+
+      const heading = document.createElement("h4");
+      heading.textContent = student.name || "Student";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Email: " + (student.email || "N/A") +
+        " | Attempted: " + (student.totalAttempted || 0) +
+        " | Correct: " + (student.correctAnswers || 0) +
+        " | Accuracy: " + (student.accuracy || 0) + "%";
+
+      card.append(heading, details);
+      list.appendChild(card);
+    });
+
+    if (snapshot.empty) {
+      list.textContent = "No student profiles found yet.";
+    }
+
+    document.getElementById("rn-total-mcqs").textContent = totalMCQs;
+
+  } catch (error) {
+    document.getElementById("rn-student-list").textContent =
+      "Unable to load records: " + error.message;
+  }
+}
+
+rnAuth.onAuthStateChanged(user => {
+  if (user) rnLoadAdminPanel(user);
+});
+</script>
+
 </body>
 </html>
