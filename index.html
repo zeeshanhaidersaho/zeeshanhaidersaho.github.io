@@ -9,8 +9,44 @@
 <style>
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f7fb;color:#243447;line-height:1.7}
-header{background:#10243a;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:bold}
+
+header {
+  background: linear-gradient(110deg, #06172f, #123c60);
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 3px solid #16b8aa;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.16);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo span {
+  color: #65e5d9;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+    padding: 18px 4%;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+}
+
 nav{display:flex;gap:13px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:13px}
 nav a:hover{color:#5be0d4}
